@@ -1,0 +1,8 @@
+{
+  // Synthetic screenshot of a photo with two stray words: extraction is expected to fail.
+  "image": "screenshot-unreadable.png",
+  "language": "cs",
+  "text": "",
+  "unreadable": "NoText",
+  "findings": []
+}

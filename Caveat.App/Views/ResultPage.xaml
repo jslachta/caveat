@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:loc="clr-namespace:Caveat.App.Localization"
+             xmlns:vm="clr-namespace:Caveat.App.ViewModels"
+             x:Class="Caveat.App.Views.ResultPage"
+             x:DataType="vm:ResultViewModel"
+             Title="{loc:Text ResultTitle}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="16" Spacing="16">
+
+                <HorizontalStackLayout IsVisible="{Binding IsEvaluating}" Spacing="12">
+                    <ActivityIndicator IsRunning="True" />
+                    <Label Text="{loc:Text Evaluating}" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <!-- The evaluated text, one label per block; filled from code-behind because spans are built per passage. -->
+                <VerticalStackLayout x:Name="PostTextLayout" Spacing="12" />
+
+                <!-- Findings: number, name, one fixed sentence. Tapping one emphasizes its passage. -->
+                <VerticalStackLayout IsVisible="{Binding HasFindings}" Spacing="8">
+                    <Label Text="{loc:Text FindingsTitle}" FontAttributes="Bold" FontSize="18" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Findings}" Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FindingItem">
+                                <Border Padding="12"
+                                        StrokeShape="RoundRectangle 8"
+                                        Stroke="{StaticResource Gray500}"
+                                        StrokeThickness="1">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                            <Setter Property="Stroke" Value="{StaticResource Warning}" />
+                                            <Setter Property="StrokeThickness" Value="3" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SelectCommand}" CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Number}"
+                                               FontAttributes="Bold"
+                                               FontSize="18"
+                                               TextColor="{StaticResource Warning}" />
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Explanation}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Same layout without findings: a neutral sentence, never a "safe" state. -->
+                <Label Text="{loc:Text NoFindings}" IsVisible="{Binding HasNoFindings}" />
+
+                <Label Text="{loc:Text EvaluationFailed}" IsVisible="{Binding HasFailed}" />
+
+                <Label Text="{loc:Text ResultModelMissing}" IsVisible="{Binding IsModelMissing}" />
+
+                <!-- Sentences just below a threshold, only on request. No warning color and no numbers: they are not findings. -->
+                <VerticalStackLayout IsVisible="{Binding IsEvaluated}" Spacing="12">
+                    <Button Text="{loc:Text NearMissesToggle}" Command="{Binding ToggleNearMissesCommand}" />
+                    <VerticalStackLayout IsVisible="{Binding AreNearMissesVisible}" Spacing="12">
+                        <Label Text="{loc:Text NearMissesIntro}" FontSize="13" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{loc:Text NearMissesNone}" IsVisible="{Binding HasNoNearMisses}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding NearMisses}" Spacing="12">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:NearMissItem">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Passage}" />
+                                        <Label FontSize="13" TextColor="{StaticResource Gray500}">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="{}{0}: {1}">
+                                                    <Binding Path="Name" />
+                                                    <Binding Path="Nearness" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Developer builds only: timings of the model. -->
+                <Label Text="{Binding Diagnostics}"
+                       IsVisible="{Binding HasDiagnostics}"
+                       FontSize="11"
+                       TextColor="{StaticResource Gray500}" />
+
+                <VerticalStackLayout IsVisible="{Binding HasImage}" Spacing="12">
+                    <Button Text="{loc:Text ToggleOriginal}" Command="{Binding ToggleOriginalCommand}" />
+                    <Image Source="{Binding OriginalImage}" Aspect="AspectFit" IsVisible="{Binding IsOriginalVisible}" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Permanent footer, visible in every state. -->
+        <Label Grid.Row="1"
+               Text="{loc:Text Footer}"
+               Padding="16,10"
+               FontSize="13"
+               HorizontalTextAlignment="Center"
+               TextColor="{StaticResource Gray500}" />
+
+    </Grid>
+
+</ContentPage>

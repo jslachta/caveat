@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Aplikace, která u příspěvku ze sociální sítě upozorní na věty, u kterých je dobré zbystřit.">
+<title>Mezi řádky</title>
+<style>
+/* Same colors as oznacte-si-to/index.html. */
+:root {
+  color-scheme: light dark;
+  --paper: #f7f5f0; --ink: #1f2430; --line: #cfcabe; --accent: #1d3557; --on-accent: #ffffff; --mark: #f2c14e;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #14171f; --ink: #ebe8e0; --line: #3a4050; --accent: #a9c4ea; --on-accent: #10151f; --mark: #e0ae3a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.125rem 4rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2.25rem 0 .75rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.main { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; border-radius: .5rem; padding: .75rem 1.25rem; }
+li { margin-bottom: .4rem; }
+img { display: block; width: 100%; max-width: 18rem; height: auto; margin: 2rem 0 0; border: 1px solid var(--line); border-radius: .75rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mezi řádky</h1>
+  <p>Aplikace pro Android, která u příspěvku ze sociální sítě upozorní na věty, u kterých je dobré zbystřit. Většinu nálepkování ale přehlédne. Nejtěžší totiž není naučit to stroj, ale shodnout se, co vlastně hledáme.</p>
+
+  <h2>Jak byste rozhodli vy?</h2>
+  <p>Dvanáct vět ze Sněmovny. Porovnejte se s autorem a s umělou inteligencí. Zabere to pár minut a nic se nikam neposílá.</p>
+  <p><a class="main" href="oznacte-si-to/">Označte si to sami</a></p>
+
+  <h2>Chci vědět víc</h2>
+  <ul>
+    <li><a href="https://github.com/jslachta/caveat/blob/main/docs/proc-to-nema-jednoduche-reseni.md">Proč to nemá jednoduché řešení</a></li>
+    <li><a href="https://github.com/jslachta/caveat/blob/main/docs/kde-to-selhava.md">Kde aplikace selhává</a></li>
+    <li><a href="https://github.com/jslachta/caveat">Celý projekt na GitHubu</a>, i s kódem a návody</li>
+  </ul>
+
+  <img src="obrazovka-vysledku.png" width="600" height="1333" alt="Výsledek v aplikaci: vymyšlený příspěvek s očíslovanými pasážemi a pod ním názvy technik">
+</main>
+</body>
+</html>

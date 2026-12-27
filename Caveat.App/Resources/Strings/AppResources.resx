@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI strings, English (default language). Czech lives in AppResources.cs.resx. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PickImage" xml:space="preserve">
+    <value>Pick a screenshot</value>
+  </data>
+  <data name="ReadingText" xml:space="preserve">
+    <value>Reading text…</value>
+  </data>
+  <data name="UnreadableTitle" xml:space="preserve">
+    <value>Could not read the post</value>
+  </data>
+  <data name="Reason_NoText" xml:space="preserve">
+    <value>No post text was found in the image.</value>
+  </data>
+  <data name="Reason_LowConfidence" xml:space="preserve">
+    <value>The text could not be read reliably.</value>
+  </data>
+  <data name="Reason_AmbiguousLayout" xml:space="preserve">
+    <value>The layout of the post could not be recognized.</value>
+  </data>
+  <data name="Reason_UnreadableImage" xml:space="preserve">
+    <value>The image could not be opened.</value>
+  </data>
+  <data name="SelectBlocksTitle" xml:space="preserve">
+    <value>Which text is the post?</value>
+  </data>
+  <data name="SelectBlocksHint" xml:space="preserve">
+    <value>Tap a block to add or remove it. Several blocks are joined together.</value>
+  </data>
+  <data name="ConfirmSelection" xml:space="preserve">
+    <value>Evaluate</value>
+  </data>
+  <data name="Evaluating" xml:space="preserve">
+    <value>Evaluating…</value>
+  </data>
+  <data name="FindingsTitle" xml:space="preserve">
+    <value>Worth a second look</value>
+  </data>
+  <data name="NoFindings" xml:space="preserve">
+    <value>None of the tracked signals were found in this text.</value>
+  </data>
+  <data name="EvaluationFailed" xml:space="preserve">
+    <value>The text could not be evaluated.</value>
+  </data>
+  <data name="ResultModelMissing" xml:space="preserve">
+    <value>This build does not contain the model.</value>
+  </data>
+  <data name="Footer" xml:space="preserve">
+    <value>No warning does not mean the post is trustworthy.</value>
+  </data>
+  <data name="HomeIntro" xml:space="preserve">
+    <value>Paste the text of a post or pick a screenshot of it. The app points out passages that deserve a second look.</value>
+  </data>
+  <data name="PasteHint" xml:space="preserve">
+    <value>Text of the post</value>
+  </data>
+  <data name="EvaluateText" xml:space="preserve">
+    <value>Evaluate text</value>
+  </data>
+  <data name="BlocksTitle" xml:space="preserve">
+    <value>Select text</value>
+  </data>
+  <data name="ResultTitle" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="ToggleOriginal" xml:space="preserve">
+    <value>Original image</value>
+  </data>
+  <!-- Finding types of the sentence classifier: Type_<id from heads.json>_Name / _Explanation. -->
+  <data name="Type_false_dilemma_Name" xml:space="preserve">
+    <value>False dilemma</value>
+  </data>
+  <data name="Type_false_dilemma_Explanation" xml:space="preserve">
+    <value>Presents only two options, although there may be more.</value>
+  </data>
+  <data name="Type_name_calling_Name" xml:space="preserve">
+    <value>Name-calling and toxicity</value>
+  </data>
+  <data name="Type_name_calling_Explanation" xml:space="preserve">
+    <value>Labels or insults people instead of giving an argument.</value>
+  </data>
+  <data name="Type_fear_appeal_Name" xml:space="preserve">
+    <value>Appeal to fear</value>
+  </data>
+  <data name="Type_fear_appeal_Explanation" xml:space="preserve">
+    <value>Persuades by evoking fear rather than by evidence.</value>
+  </data>
+  <data name="Type_urgency_Name" xml:space="preserve">
+    <value>Manufactured urgency</value>
+  </data>
+  <data name="Type_urgency_Explanation" xml:space="preserve">
+    <value>Pushes for immediate action without giving a real deadline or reason.</value>
+  </data>
+  <data name="NearMissesToggle" xml:space="preserve">
+    <value>What was just below the line</value>
+  </data>
+  <data name="NearMissesIntro" xml:space="preserve">
+    <value>These are not warnings. The model was not sure enough about these sentences and could be wrong either way.</value>
+  </data>
+  <data name="NearMissesNone" xml:space="preserve">
+    <value>No sentence was just below the line.</value>
+  </data>
+  <data name="NearMissVeryNear" xml:space="preserve">
+    <value>very near the line</value>
+  </data>
+  <data name="NearMissNear" xml:space="preserve">
+    <value>near the line</value>
+  </data>
+</root>

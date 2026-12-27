@@ -1,0 +1,11 @@
+# Encoders the training can start from. Everything comes from the model's own repository: prefix from its model card,
+# pooling from 1_Pooling/config.json, normalize from modules.json. A wrong value gives no error, only worse results.
+
+minilm-l12:                       # the one in the app
+  repo: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  revision: e8f8c211226b894fcb81acc59f3b34ba3efd5f42   # pinned, so that everybody starts from the same weights
+  license: Apache-2.0
+  prefix: ""                      # text put in front of every sentence
+  pooling: mean                   # how token vectors become one sentence vector; the app implements only mean
+  normalize: false                # scale the sentence vector to length one
+  tokenizer: xlm-roberta          # C# class XlmRobertaTokenizer

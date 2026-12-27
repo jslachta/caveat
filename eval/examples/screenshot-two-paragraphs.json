@@ -1,0 +1,8 @@
+{
+  // Synthetic screenshot: the second paragraph is far below the first, so the preselection misses it.
+  "image": "screenshot-two-paragraphs.png",
+  "language": "cs",
+  "text": "Tohle je první odstavec příspěvku.\nA tohle je druhý odstavec.",
+  "unreadable": null,
+  "findings": []
+}

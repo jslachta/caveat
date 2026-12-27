@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Caveat.Core\Caveat.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LLamaSharp" Version="0.30.0" />
+    <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.30.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- Prompt and grammar of the LLM classifier (kept here for comparison) live in files, not in code. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Llm\Prompts\*" LogicalName="Caveat.Eval.Prompts.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

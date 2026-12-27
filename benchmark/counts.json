@@ -1,0 +1,192 @@
+{
+ "note": "Counts from data that cannot be published: posts of real people and answers of one person, some of them about sentences of the MUNI corpus. Copied by hand; 2_results.py computes the rest.",
+ "posts": {
+  "what": "Czech posts and comments from a social network, labelled by one person before seeing any output",
+  "posts": 50,
+  "sentences": 125,
+  "chosen_as": {
+   "whole threads": 33,
+   "looked for on purpose": 16,
+   "hard case": 1
+  },
+  "positives": {
+   "name_calling": 32,
+   "false_dilemma": 2
+  },
+  "classifiers": {
+   "rules": {
+    "name_calling": {
+     "fired": 5,
+     "correct": 5
+    },
+    "false_dilemma": {
+     "fired": 0,
+     "correct": 0
+    }
+   },
+   "app": {
+    "name_calling": {
+     "fired": 12,
+     "correct": 8
+    },
+    "false_dilemma": {
+     "fired": 1,
+     "correct": 0
+    }
+   },
+   "qwen3_4b": {
+    "name_calling": {
+     "fired": 24,
+     "correct": 18
+    },
+    "false_dilemma": {
+     "fired": 0,
+     "correct": 0
+    }
+   }
+  }
+ },
+ "teachers": {
+  "what": "answers of Qwen3 models of four sizes compared with one person, on sentences from both corpora picked earlier because they were disputable; 'unsure' answers left out",
+  "chosen": "14b",
+  "models": {
+   "4b": {
+    "false_dilemma": {
+     "sentences": 30,
+     "person_yes": 24,
+     "teacher_yes": 26,
+     "both_yes": 23,
+     "same_answer": 26,
+     "variants_agree": 29
+    },
+    "name_calling": {
+     "sentences": 152,
+     "person_yes": 70,
+     "teacher_yes": 107,
+     "both_yes": 50,
+     "same_answer": 75,
+     "variants_agree": 126
+    },
+    "fear_appeal": {
+     "sentences": 7,
+     "person_yes": 7,
+     "teacher_yes": 5,
+     "both_yes": 5,
+     "same_answer": 5,
+     "variants_agree": 5
+    }
+   },
+   "8b": {
+    "false_dilemma": {
+     "sentences": 30,
+     "person_yes": 24,
+     "teacher_yes": 23,
+     "both_yes": 21,
+     "same_answer": 25,
+     "variants_agree": 26
+    },
+    "name_calling": {
+     "sentences": 152,
+     "person_yes": 70,
+     "teacher_yes": 122,
+     "both_yes": 61,
+     "same_answer": 82,
+     "variants_agree": 136
+    },
+    "fear_appeal": {
+     "sentences": 7,
+     "person_yes": 7,
+     "teacher_yes": 6,
+     "both_yes": 6,
+     "same_answer": 6,
+     "variants_agree": 6
+    }
+   },
+   "14b": {
+    "false_dilemma": {
+     "sentences": 30,
+     "person_yes": 24,
+     "teacher_yes": 21,
+     "both_yes": 19,
+     "same_answer": 23,
+     "variants_agree": 23
+    },
+    "name_calling": {
+     "sentences": 152,
+     "person_yes": 70,
+     "teacher_yes": 92,
+     "both_yes": 52,
+     "same_answer": 94,
+     "variants_agree": 124
+    },
+    "fear_appeal": {
+     "sentences": 7,
+     "person_yes": 7,
+     "teacher_yes": 6,
+     "both_yes": 6,
+     "same_answer": 6,
+     "variants_agree": 6
+    }
+   },
+   "32b": {
+    "false_dilemma": {
+     "sentences": 30,
+     "person_yes": 24,
+     "teacher_yes": 27,
+     "both_yes": 24,
+     "same_answer": 27,
+     "variants_agree": 30
+    },
+    "name_calling": {
+     "sentences": 152,
+     "person_yes": 70,
+     "teacher_yes": 115,
+     "both_yes": 60,
+     "same_answer": 87,
+     "variants_agree": 137
+    },
+    "fear_appeal": {
+     "sentences": 7,
+     "person_yes": 7,
+     "teacher_yes": 7,
+     "both_yes": 7,
+     "same_answer": 7,
+     "variants_agree": 7
+    }
+   }
+  }
+ },
+ "size": {
+  "encoder_bytes": 60092407,
+  "tokenizer_bytes": 1934993,
+  "heads_bytes": 17210,
+  "apk_arm64_bytes": 91115023,
+  "qwen3_4b_bytes": 2497280256
+ },
+ "training": {
+  "what": "one rented NVIDIA A100 SXM 80 GB, 28 December 2026; the CPU times are of an earlier run on 8 975 sentences, with 16 threads",
+  "price_per_hour_usd": 2.21,
+  "labeling_minutes": 33,
+  "cross_validation_minutes": 16,
+  "final_model_minutes": 4,
+  "cpu_cross_validation_minutes": 386,
+  "cpu_final_model_minutes": 97
+ },
+ "export": {
+  "what": "decisions on 2 000 sentences, three types each",
+  "compared_sentences": 2000,
+  "changed_by_int8": 93,
+  "changed_by_vocabulary": 0,
+  "entries_before": 250002,
+  "entries_after": 98814,
+  "encoder_mb_before": 118.2,
+  "encoder_mb_after": 60.1
+ },
+ "phone": {
+  "device": null,
+  "android": null,
+  "load_seconds": null,
+  "evaluation_seconds": null,
+  "memory_mb": null
+ }
+}

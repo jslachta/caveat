@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Caveat.App/Caveat.App.csproj" />
+  <Project Path="Caveat.Core.Tests/Caveat.Core.Tests.csproj" />
+  <Project Path="Caveat.Core/Caveat.Core.csproj" />
+  <Project Path="Caveat.Eval/Caveat.Eval.csproj" />
+</Solution>

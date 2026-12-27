@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI strings, Czech. Keys must mirror AppResources.resx. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PickImage" xml:space="preserve">
+    <value>Vybrat screenshot</value>
+  </data>
+  <data name="ReadingText" xml:space="preserve">
+    <value>Čtu text…</value>
+  </data>
+  <data name="UnreadableTitle" xml:space="preserve">
+    <value>Příspěvek se nepodařilo přečíst</value>
+  </data>
+  <data name="Reason_NoText" xml:space="preserve">
+    <value>V obrázku nebyl nalezen text příspěvku.</value>
+  </data>
+  <data name="Reason_LowConfidence" xml:space="preserve">
+    <value>Text se nepodařilo spolehlivě přečíst.</value>
+  </data>
+  <data name="Reason_AmbiguousLayout" xml:space="preserve">
+    <value>Nepodařilo se rozpoznat rozložení příspěvku.</value>
+  </data>
+  <data name="Reason_UnreadableImage" xml:space="preserve">
+    <value>Obrázek se nepodařilo otevřít.</value>
+  </data>
+  <data name="SelectBlocksTitle" xml:space="preserve">
+    <value>Který text je příspěvek?</value>
+  </data>
+  <data name="SelectBlocksHint" xml:space="preserve">
+    <value>Klepnutím blok přidáte nebo odeberete. Více bloků se spojí dohromady.</value>
+  </data>
+  <data name="ConfirmSelection" xml:space="preserve">
+    <value>Vyhodnotit</value>
+  </data>
+  <data name="Evaluating" xml:space="preserve">
+    <value>Vyhodnocuji…</value>
+  </data>
+  <data name="FindingsTitle" xml:space="preserve">
+    <value>Na co si dát pozor</value>
+  </data>
+  <data name="NoFindings" xml:space="preserve">
+    <value>V textu nebyl nalezen žádný ze sledovaných signálů.</value>
+  </data>
+  <data name="EvaluationFailed" xml:space="preserve">
+    <value>Text se nepodařilo vyhodnotit.</value>
+  </data>
+  <data name="ResultModelMissing" xml:space="preserve">
+    <value>Toto sestavení neobsahuje model.</value>
+  </data>
+  <data name="Footer" xml:space="preserve">
+    <value>Žádné upozornění neznamená, že je příspěvek důvěryhodný.</value>
+  </data>
+  <data name="HomeIntro" xml:space="preserve">
+    <value>Vložte text příspěvku, nebo vyberte jeho screenshot. Aplikace upozorní na pasáže, u kterých je dobré zpozornět.</value>
+  </data>
+  <data name="PasteHint" xml:space="preserve">
+    <value>Text příspěvku</value>
+  </data>
+  <data name="EvaluateText" xml:space="preserve">
+    <value>Vyhodnotit text</value>
+  </data>
+  <data name="BlocksTitle" xml:space="preserve">
+    <value>Výběr textu</value>
+  </data>
+  <data name="ResultTitle" xml:space="preserve">
+    <value>Výsledek</value>
+  </data>
+  <data name="ToggleOriginal" xml:space="preserve">
+    <value>Původní obrázek</value>
+  </data>
+  <data name="Type_false_dilemma_Name" xml:space="preserve">
+    <value>Falešné dilema</value>
+  </data>
+  <data name="Type_false_dilemma_Explanation" xml:space="preserve">
+    <value>Nabízí jen dvě možnosti, i když jich může být víc.</value>
+  </data>
+  <data name="Type_name_calling_Name" xml:space="preserve">
+    <value>Nálepkování a toxicita</value>
+  </data>
+  <data name="Type_name_calling_Explanation" xml:space="preserve">
+    <value>Označuje lidi hanlivou nálepkou nebo urážkou místo argumentu.</value>
+  </data>
+  <data name="Type_fear_appeal_Name" xml:space="preserve">
+    <value>Apel na strach</value>
+  </data>
+  <data name="Type_fear_appeal_Explanation" xml:space="preserve">
+    <value>Přesvědčuje vyvoláním strachu místo důkazů.</value>
+  </data>
+  <data name="Type_urgency_Name" xml:space="preserve">
+    <value>Umělá naléhavost</value>
+  </data>
+  <data name="Type_urgency_Explanation" xml:space="preserve">
+    <value>Tlačí k okamžitému jednání, aniž uvádí skutečný termín nebo důvod.</value>
+  </data>
+  <data name="NearMissesToggle" xml:space="preserve">
+    <value>Co bylo těsně pod hranicí</value>
+  </data>
+  <data name="NearMissesIntro" xml:space="preserve">
+    <value>Tohle nejsou upozornění. Model si u těchto vět nebyl dost jistý a mohl se splést oběma směry.</value>
+  </data>
+  <data name="NearMissesNone" xml:space="preserve">
+    <value>Těsně pod hranicí žádná věta nebyla.</value>
+  </data>
+  <data name="NearMissVeryNear" xml:space="preserve">
+    <value>velmi blízko hranice</value>
+  </data>
+  <data name="NearMissNear" xml:space="preserve">
+    <value>blízko hranice</value>
+  </data>
+</root>

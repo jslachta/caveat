@@ -1,0 +1,5 @@
+root    ::= "{\"findings\":[" ( finding ( "," finding ){0,4} )? "]}"
+finding ::= "{\"type\":\"" type "\",\"quote\":" string "}"
+type    ::= "false-dilemma" | "labeling" | "appeal-to-fear"
+string  ::= "\"" char+ "\""
+char    ::= [^"\\\x7F\x00-\x1F] | "\\" ( ["\\/bfnrt] | "u" [0-9a-fA-F]{4} )

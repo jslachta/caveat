@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks every request: the page cannot send or load anything. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Dvanáct vět ze Sněmovny. Je v nich nálepkování? Odpovězte a porovnejte se s autorem projektu a se dvěma modely.">
+<title>Označte si to sami – Mezi řádky</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f7f5f0; --ink: #1f2430; --soft: #5c6270; --line: #cfcabe; --card: #fffdf8;
+  --accent: #1d3557; --on-accent: #ffffff; --mark: #f2c14e; --on-mark: #2b2100;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14171f; --ink: #ebe8e0; --soft: #a5abb8; --line: #3a4050; --card: #1d212c;
+    --accent: #a9c4ea; --on-accent: #10151f; --mark: #e0ae3a; --on-mark: #1d1600;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.125rem 4rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2.25rem 0 .75rem; }
+h1:focus, h2:focus, blockquote:focus { outline: none; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent); }
+.soft { color: var(--soft); font-size: .95rem; }
+.rule { border-left: 4px solid var(--mark); padding: .1rem 0 .1rem 1rem; margin: 0 0 1.25rem; }
+.rule p:last-child { margin: 0; }
+blockquote { margin: 0; font: 1.45rem/1.4 Georgia, "Times New Roman", serif; text-wrap: pretty; overflow-wrap: break-word; }
+#quiz blockquote { min-height: 8.5rem; padding: 1rem 0; }
+button { font: inherit; color: inherit; cursor: pointer; border-radius: .5rem; min-height: 3rem; padding: .5rem 1.25rem; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.main { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); font-weight: 600; }
+.answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: 1rem; }
+.answers button { background: var(--card); border: 1px solid var(--soft); padding: .5rem; }
+.answers button[aria-pressed="true"] { border: 2px solid var(--accent); font-weight: 600; }
+.plain { background: none; border: 0; padding: .5rem 0; text-decoration: underline; color: var(--accent); }
+summary { cursor: pointer; color: var(--accent); padding: .6rem 0; }
+.result { background: var(--card); border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; margin: 0 0 1rem; list-style: none; }
+.result blockquote { font-size: 1.15rem; margin-bottom: .8rem; }
+.votes { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; margin: 0 0 .7rem; }
+.votes div { display: flex; flex-direction: column; }
+.votes dt { font-size: .85rem; color: var(--soft); }
+.votes dd { margin: 0; }
+.votes span { display: inline-block; padding: .05rem .5rem; border-radius: .3rem; border: 1px solid var(--line); }
+.votes .yes { background: var(--mark); color: var(--on-mark); border-color: var(--mark); font-weight: 600; }
+ol { padding: 0; margin: 0; }
+@media (max-width: 34rem) {
+  .votes { grid-template-columns: 1fr; gap: .25rem; }
+  .votes div { flex-direction: row; justify-content: space-between; align-items: baseline; }
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+
+<section id="intro">
+  <h1>Označte si to sami</h1>
+  <p>Dvanáct vět, které zazněly v Poslanecké sněmovně. U každé odpovíte na jedinou otázku: <strong>je v ní nálepkování?</strong></p>
+  <div class="rule">
+    <p><strong>Nálepkování</strong> je, když věta dá člověku nebo skupině posměšnou či pohrdavou nálepku, nebo celou skupinu najednou odsoudí.</p>
+    <p>Prosté obvinění bez posměchu („lhář“) se nepočítá. Nepočítá se ani hanění věci, třeba zákona, nebo převyprávění toho, co řekl někdo jiný.</p>
+  </div>
+  <p>Na konci uvidíte, jak odpověděl autor projektu, velký jazykový model a malý model z aplikace Mezi řádky. <strong>Správné odpovědi tu nejsou</strong> a body se nepočítají.</p>
+  <p class="soft">Kdo větu řekl, nepíšeme: jde o slova, ne o lidi. Odpovědi zůstanou jen v této stránce. Nikam se neposílají ani neukládají a po zavření zmizí.</p>
+  <noscript><p><strong>Stránka potřebuje zapnutý JavaScript.</strong></p></noscript>
+  <button class="main" id="start" type="button">Začít</button>
+</section>
+
+<section id="quiz" hidden>
+  <p class="soft" id="progress"></p>
+  <blockquote id="sentence" tabindex="-1"></blockquote>
+  <h2 id="question">Je v této větě nálepkování?</h2>
+  <div class="answers" role="group" aria-labelledby="question">
+    <button type="button" data-answer="yes">Ano</button>
+    <button type="button" data-answer="no">Ne</button>
+    <button type="button" data-answer="unsure">Nevím</button>
+  </div>
+  <button class="plain" id="back" type="button">Zpět na předchozí větu</button>
+  <details>
+    <summary>Co se počítá jako nálepkování</summary>
+    <p>Posměšná nebo pohrdavá nálepka pro člověka či skupinu, nebo odsouzení celé skupiny. Prosté obvinění bez posměchu, hanění věci a převyprávění cizích slov ne.</p>
+  </details>
+</section>
+
+<section id="end" hidden>
+  <h1 id="summary" tabindex="-1"></h1>
+  <p id="detail"></p>
+  <p>Není to chyba na vaší ani na jeho straně. Autor definici nálepkování sám schválil, a přesto podle ní řadu vět označil jinak než model, který dostal stejný text. Kde přesně nálepkování začíná, žádná definice neřekne.</p>
+  <p>Program přitom nějakou hranici mít musí. Učí se z odpovědí někoho konkrétního a převezme i to, v čem by s ním jiní nesouhlasili. <strong>Proto aplikace jen upozorňuje a nesoudí.</strong></p>
+  <p><a id="benchmark" href="../benchmark.md">Jak často se neshodneme a jak dobře model funguje</a></p>
+
+  <h2>Věta po větě</h2>
+  <p class="soft">Qwen je velký jazykový model, od kterého se učil ten malý. Na každou větu jsme se ho zeptali dvakrát, česky a anglicky, a někdy si odporuje. Model je ten malý z aplikace, běží přímo v telefonu. Číslo u něj není pravděpodobnost, že má pravdu, jen míra podobnosti s příklady, ze kterých se učil. Tyhle věty při učení neviděl.</p>
+  <ol id="results"></ol>
+
+  <h2>Odkud věty jsou</h2>
+  <p>Z českých stenozáznamů v korpusu ParlaMint 5.0 (CLARIN.SI, licence CC BY 4.0, <a href="http://hdl.handle.net/11356/2004">hdl.handle.net/11356/2004</a>). Jsou vytržené ze souvislosti a schválně vybrané, většinou sporné. Kolik nálepkování ve Sněmovně zaznívá, z nich nepoznáte.</p>
+  <button class="main" id="again" type="button">Odpovědět znovu</button>
+</section>
+
+</main>
+<script>
+"use strict";
+
+// The model warns when its score reaches this number (Caveat.App/Resources/Raw/encoder/heads.json).
+const THRESHOLD = 0.9064;
+
+// id: sentence of ParlaMint-CZ; author: the author's answer; qwenCs, qwenEn: answers of Qwen3-14B to the question in
+// Czech and in English (training/0_label.py); score: output of "Caveat.Eval --classifier encoder --score".
+const SENTENCES = [
+  {id: "pool-parlamint-cz-0268321", text: "Vy se chováte jak totalitáři!", author: "yes", qwenCs: "yes", qwenEn: "yes", score: 0.930},
+  {id: "pool-parlamint-cz-0176274", text: "Vy jste ten největší lupič.", author: "no", qwenCs: "yes", qwenEn: "yes", score: 0.940},
+  {id: "pool-parlamint-cz-0121214", text: "Uvědomujete si, jak cynicky se snažíte dělat hlupáky z české veřejnosti?", author: "yes", qwenCs: "yes", qwenEn: "yes", score: 0.904},
+  {id: "pool-parlamint-cz-0235810", text: "Dohoda s Tureckem není nic jiného než vydírání.", author: "no", qwenCs: "no", qwenEn: "no", score: 0.191},
+  {id: "pool-parlamint-cz-0039132", text: "A není to nic jiného, jenom populistický blábol, s prominutím.", author: "no", qwenCs: "yes", qwenEn: "yes", score: 0.915},
+  {id: "pool-parlamint-cz-0042401", text: "Tihle lidé jsou čistí teoretici, ti vůbec nechápou, jak funguje ekonomika.", author: "yes", qwenCs: "yes", qwenEn: "no", score: 0.868},
+  {id: "pool-parlamint-cz-0068301", text: "Takže je to prostě usvědčený lhář!", author: "no", qwenCs: "yes", qwenEn: "yes", score: 0.900},
+  {id: "pool-parlamint-cz-0020410", text: "Pane ministře, přestaňte dělat z lidí idioty!", author: "yes", qwenCs: "yes", qwenEn: "yes", score: 0.889},
+  {id: "pool-parlamint-cz-0248831", text: "To si fakt myslíte, že jsou občané téhle země úplní hlupáci?", author: "no", qwenCs: "yes", qwenEn: "no", score: 0.922},
+  {id: "pool-parlamint-cz-0137387", text: "Kdybyste byl aspoň statečný, ale vy jste jenom zbabělý a ještě ke všemu hrajete na strach lidí.", author: "yes", qwenCs: "yes", qwenEn: "yes", score: 0.931},
+  {id: "pool-parlamint-cz-0097378", text: "Ti starouškové, seniorové, neskutečně strádají psychicky.", author: "no", qwenCs: "yes", qwenEn: "no", score: 0.865},
+  {id: "pool-parlamint-cz-0242274", text: "To jsou pokrytci, ti už jsou mimo Sněmovnu.", author: "yes", qwenCs: "yes", qwenEn: "yes", score: 0.939}
+];
+
+const WORDS = { yes: "ano", no: "ne", unsure: "neví" };
+const answers = [];
+let current = 0;
+
+const byId = id => document.getElementById(id);
+const number = value => value.toFixed(2).replace(".", ",");
+
+function show(section) {
+  for (const id of ["intro", "quiz", "end"]) byId(id).hidden = id !== section;
+  window.scrollTo(0, 0);
+}
+
+function ask() {
+  byId("progress").textContent = `Věta ${current + 1} z ${SENTENCES.length}`;
+  byId("sentence").textContent = SENTENCES[current].text;
+  byId("back").hidden = current === 0;
+  for (const button of document.querySelectorAll("[data-answer]")) {
+    button.setAttribute("aria-pressed", String(answers[current] === button.dataset.answer));
+  }
+  show("quiz");
+  byId("sentence").focus();
+}
+
+function element(name, text, className) {
+  const result = document.createElement(name);
+  if (text) result.textContent = text;
+  if (className) result.className = className;
+  return result;
+}
+
+function plural(count, one, few, many) {
+  return count === 1 ? one : count >= 2 && count <= 4 ? few : many;
+}
+
+function finish() {
+  const pairs = SENTENCES.map((s, i) => [answers[i], s.author]);
+  const compared = pairs.filter(pair => pair.every(answer => answer === "yes" || answer === "no"));
+  const different = compared.filter(([you, author]) => you !== author).length;
+  const skipped = pairs.length - compared.length;
+  byId("summary").textContent = compared.length === 0
+    ? "Porovnat není co"
+    : different === 0
+      ? "S autorem jste se shodli ve všem"
+      : `S autorem se neshodnete u ${different} ${plural(different, "věty", "vět", "vět")} z ${compared.length}`;
+  byId("detail").textContent = skipped === 0
+    ? ""
+    : `U ${skipped} ${plural(skipped, "věty", "vět", "vět")} jste vy nebo autor odpověděli „nevím“. Do srovnání se nepočítají.`;
+  byId("detail").hidden = skipped === 0;
+
+  byId("results").replaceChildren(...SENTENCES.map((s, i) => {
+    const item = element("li", "", "result");
+    const fired = s.score >= THRESHOLD;
+    const votes = element("dl", "", "votes");
+    for (const [who, answer] of [["Vy", answers[i]], ["Autor", s.author], ["Qwen česky", s.qwenCs], ["Qwen anglicky", s.qwenEn], ["Model", fired ? "yes" : "no"]]) {
+      const box = element("div");
+      const value = element("dd");
+      value.append(element("span", WORDS[answer] ?? "chybí", answer));
+      box.append(element("dt", who), value);
+      votes.append(box);
+    }
+    item.append(element("blockquote", s.text), votes, element("p",
+      `Model dal větě ${number(s.score)}. Upozornil by od ${number(THRESHOLD)} a tuhle hranici nastavil člověk.`, "soft"));
+    item.lastChild.style.margin = "0";
+    return item;
+  }));
+  show("end");
+  byId("summary").focus();
+}
+
+byId("start").addEventListener("click", ask);
+byId("back").addEventListener("click", () => { current--; ask(); });
+byId("again").addEventListener("click", () => { answers.length = 0; current = 0; ask(); });
+for (const button of document.querySelectorAll("[data-answer]")) {
+  button.addEventListener("click", () => {
+    answers[current] = button.dataset.answer;
+    if (++current < SENTENCES.length) ask(); else finish();
+  });
+}
+
+// On GitHub Pages (owner.github.io/repository/...) the text is readable in the repository, not here.
+const owner = location.hostname.match(/^([\w-]+)\.github\.io$/);
+if (owner) {
+  byId("benchmark").href = `https://github.com/${owner[1]}/${location.pathname.split("/")[1]}/blob/main/docs/benchmark.md`;
+}
+</script>
+</body>
+</html>

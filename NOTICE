@@ -1,0 +1,36 @@
+Caveat / Mezi řádky
+Copyright 2026 Jiří Šlachta
+
+The source code is licensed under the Apache License, Version 2.0 (LICENSE).
+Two parts of the repository have their own licence:
+
+- Caveat.App/Resources/Raw/encoder/   model weights, CC BY-NC-SA 4.0 (LICENSE.md in the directory)
+- training/data/                      ParlaMint sentences CC BY 4.0, labels of MUNI sentences CC BY-NC-SA 4.0
+                                      (LICENSE.md in the directory and in training/data/muni/)
+
+Third-party material:
+
+ParlaMint 5.0 (ParlaMint-CZ, ParlaMint-GB)
+  Tomaž Erjavec, Matyáš Kopp, Nikola Ljubešić, Taja Kuzman Pungeršek, Maciej Ogrodniczuk et al., CLARIN.SI, 2025.
+  http://hdl.handle.net/11356/2004 , CC BY 4.0. Single sentences were selected and labeled.
+  Some of them are also in benchmark/failures.txt, benchmark/failures.tsv, docs/kde-to-selhava.md
+  and docs/oznacte-si-to/index.html.
+
+MU-NLPC/Propaganda, Masaryk University
+  https://huggingface.co/datasets/MU-NLPC/Propaganda , CC BY-NC-SA 4.0. Used for training; its texts are not included.
+  Aleš Horák, Radoslav Sabol, Ondřej Herman, Vít Baisa: Recognition of propaganda techniques in newspaper texts:
+  Fusion of content and style analysis. Expert Systems with Applications, 2024.
+  https://doi.org/10.1016/j.eswa.2024.124085
+
+paraphrase-multilingual-MiniLM-L12-v2, sentence-transformers
+  https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 , Apache-2.0.
+  The encoder was fine-tuned, exported to ONNX and quantized, and its vocabulary was reduced.
+
+Qwen3-14B, Qwen team, Alibaba Cloud
+  https://huggingface.co/Qwen/Qwen3-14B , Apache-2.0. Labeled the training sentences; the model is not included.
+
+Tesseract language data (tessdata_fast, tessdata_best: ces, eng)
+  https://github.com/tesseract-ocr/tessdata_fast , https://github.com/tesseract-ocr/tessdata_best , Apache-2.0.
+  Not stored in the repository; downloaded unchanged when the app is built and bundled into it.
+
+Open Sans 1.10 (Caveat.App/Resources/Fonts), Google Corporation, Apache-2.0.

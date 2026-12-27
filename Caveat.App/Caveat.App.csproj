@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- Android is the primary and only tested platform. iOS is kept potentially compilable, on macOS only. -->
+		<TargetFrameworks>net10.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('osx'))">$(TargetFrameworks);net10.0-ios</TargetFrameworks>
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>Caveat.App</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<MauiXamlInflator>SourceGen</MauiXamlInflator>
+
+		<!-- Fallback display name only. The name under the icon is a localized resource:
+		     Android: @string/app_name in Platforms/Android/Resources/values{,-cs}/strings.xml
+		     iOS:     CFBundleDisplayName in Platforms/iOS/Resources/{en,cs}.lproj/InfoPlist.strings -->
+		<ApplicationTitle>Caveat</ApplicationTitle>
+
+		<!-- Must not change after the first release. -->
+		<ApplicationId>eu.slachta.app.caveat</ApplicationId>
+
+		<ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+
+		<!-- 64-bit only, to keep the package small. "-r android-arm64" builds for phones alone, without emulators. -->
+		<RuntimeIdentifiers Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' And '$(RuntimeIdentifier)' == ''">android-arm64;android-x64</RuntimeIdentifiers>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#1F2A44" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+		<MauiImage Include="Resources\Images\*" />
+		<MauiFont Include="Resources\Fonts\*" />
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<!-- Local OCR (Tesseract 5). Chosen over ML Kit because ML Kit sends usage analytics. Requires Android API 23+. -->
+		<PackageReference Include="TesseractOcrMaui" Version="1.5.2" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+	</ItemGroup>
+
+	<!-- Tesseract language data. Bundled into the app, never downloaded at runtime.
+	     Default is the smaller "fast" set; for the more accurate one build with: -p:TessdataVariant=best
+	     The files are fetched once at build time into tessdata/<variant>/ (git-ignored) and verified by SHA-256. -->
+	<PropertyGroup>
+		<TessdataVariant Condition="'$(TessdataVariant)' == ''">fast</TessdataVariant>
+		<TessdataTag>4.1.0</TessdataTag>
+		<TessdataDir>$(MSBuildProjectDirectory)/tessdata/$(TessdataVariant)/</TessdataDir>
+	</PropertyGroup>
+
+	<ItemGroup Condition="'$(TessdataVariant)' == 'fast'">
+		<TessdataFile Include="eng" Sha256="7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2" />
+		<TessdataFile Include="ces" Sha256="934bcaf97ef3348413263331131c9fa7f55f30db333c711929c124fb635f7e1b" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(TessdataVariant)' == 'best'">
+		<TessdataFile Include="eng" Sha256="8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba" />
+		<TessdataFile Include="ces" Sha256="d821773116d3c4e0360ea750066436c60ae45af02c39da3a840a543d761b3f41" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiAsset Include="@(TessdataFile->'tessdata/$(TessdataVariant)/%(Identity).traineddata')" LogicalName="%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<Target Name="EnsureTessdata" BeforeTargets="BeforeBuild;ProcessMauiAssets">
+		<Error Condition="'$(TessdataVariant)' != 'fast' And '$(TessdataVariant)' != 'best'" Text="TessdataVariant must be 'fast' or 'best', but is '$(TessdataVariant)'." />
+		<DownloadFile Condition="!Exists('$(TessdataDir)%(TessdataFile.Identity).traineddata')" SourceUrl="https://github.com/tesseract-ocr/tessdata_$(TessdataVariant)/raw/$(TessdataTag)/%(TessdataFile.Identity).traineddata" DestinationFolder="$(TessdataDir)" />
+		<VerifyFileHash File="$(TessdataDir)%(TessdataFile.Identity).traineddata" Algorithm="SHA256" Hash="%(TessdataFile.Sha256)" />
+	</Target>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Caveat.Core\Caveat.Core.csproj" />
+	</ItemGroup>
+
+</Project>

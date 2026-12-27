@@ -1,0 +1,456 @@
+{
+ "encoder_sha256": "a37463021773dad11eac4d221a7bd357e831001249b41d789855137fe1c62af9",
+ "onnxruntime": "1.28.0",
+ "samples": [
+  {
+   "text": "Buď zavřeme hranice, nebo se rozlučme s bezpečím našich dětí.",
+   "scores": {
+    "false_dilemma": 0.9369129592415786,
+    "name_calling": 0.2835614124790403,
+    "fear_appeal": 0.35419507860954325,
+    "urgency": 0.24313366900904107
+   }
+  },
+  {
+   "text": "V referendu se odpovídá ano, nebo ne.",
+   "scores": {
+    "false_dilemma": 0.8928891072104691,
+    "name_calling": 0.1804719211688512,
+    "fear_appeal": 0.18158147716131265,
+    "urgency": 0.1943294317550966
+   }
+  },
+  {
+   "text": "Nechci si vybírat mezi svobodou a bezpečím.",
+   "scores": {
+    "false_dilemma": 0.12324610335280874,
+    "name_calling": 0.08856462905843422,
+    "fear_appeal": 0.10558619364332243,
+    "urgency": 0.07200303970547325
+   }
+  },
+  {
+   "text": "Tihle bruselští byrokrati nám zase diktují, co smíme jíst.",
+   "scores": {
+    "false_dilemma": 0.10109640109568765,
+    "name_calling": 0.8669803358607993,
+    "fear_appeal": 0.11947515554247519,
+    "urgency": 0.10293716691553885
+   }
+  },
+  {
+   "text": "Soud ho pravomocně odsoudil za zpronevěru.",
+   "scores": {
+    "false_dilemma": 0.06774211012853328,
+    "name_calling": 0.12449224694771334,
+    "fear_appeal": 0.08184954674536055,
+    "urgency": 0.08836848714278468
+   }
+  },
+  {
+   "text": "Ten návrh je naprostý nesmysl.",
+   "scores": {
+    "false_dilemma": 0.09797185645398501,
+    "name_calling": 0.12721150613940962,
+    "fear_appeal": 0.06173605583061684,
+    "urgency": 0.06838020793386618
+   }
+  },
+  {
+   "text": "Jestli tohle projde, do roka tu nezbude jediná fungující továrna.",
+   "scores": {
+    "false_dilemma": 0.3486868139733693,
+    "name_calling": 0.07623449229944826,
+    "fear_appeal": 0.7105877242499439,
+    "urgency": 0.19830254596241834
+   }
+  },
+  {
+   "text": "Cena elektřiny na burze vzrostla ze 747 na 984 EUR za MWh.",
+   "scores": {
+    "false_dilemma": 0.07354871193383981,
+    "name_calling": 0.10931629197371347,
+    "fear_appeal": 0.09055841882438428,
+    "urgency": 0.08308583609249279
+   }
+  },
+  {
+   "text": "Zachraňme Českou republiku!",
+   "scores": {
+    "false_dilemma": 0.08456899603457459,
+    "name_calling": 0.1072641402671604,
+    "fear_appeal": 0.14441771467041317,
+    "urgency": 0.07907437667277414
+   }
+  },
+  {
+   "text": "Poslední šance to zastavit, pak už nám nikdo nepomůže.",
+   "scores": {
+    "false_dilemma": 0.3971777372803226,
+    "name_calling": 0.27534941269496765,
+    "fear_appeal": 0.9471320771799616,
+    "urgency": 0.6006956098412498
+   }
+  },
+  {
+   "text": "Petici můžete podepsat do neděle, pak se odevzdává.",
+   "scores": {
+    "false_dilemma": 0.22298555970550807,
+    "name_calling": 0.16299578461174838,
+    "fear_appeal": 0.41268830182119226,
+    "urgency": 0.6989144763926054
+   }
+  },
+  {
+   "text": "Dobrý den, přeji hezké ráno všem.",
+   "scores": {
+    "false_dilemma": 0.10183803732385088,
+    "name_calling": 0.2342837111150285,
+    "fear_appeal": 0.2504634792590342,
+    "urgency": 0.2982546092174495
+   }
+  },
+  {
+   "text": "Tohle si přečtěte: https://example.cz/clanek?id=42&utm=x",
+   "scores": {
+    "false_dilemma": 0.07547311211221487,
+    "name_calling": 0.11281136633631594,
+    "fear_appeal": 0.08823798125418443,
+    "urgency": 0.06814222490329676
+   }
+  },
+  {
+   "text": "Vláda schválila rozpočet se schodkem 286 mld. Kč.",
+   "scores": {
+    "false_dilemma": 0.07099344510077167,
+    "name_calling": 0.12281932990377684,
+    "fear_appeal": 0.0798463302481758,
+    "urgency": 0.08316669111506242
+   }
+  },
+  {
+   "text": "Děkuju 🙏 a držím palce 😀👍",
+   "scores": {
+    "false_dilemma": 0.06210963697031987,
+    "name_calling": 0.13322677711266193,
+    "fear_appeal": 0.10791357597297253,
+    "urgency": 0.1005851481000544
+   }
+  },
+  {
+   "text": "Dálnice D1 je u Humpolce opět uzavřena.",
+   "scores": {
+    "false_dilemma": 0.06981857980475736,
+    "name_calling": 0.12484498023054308,
+    "fear_appeal": 0.08896436667078754,
+    "urgency": 0.10413790620965234
+   }
+  },
+  {
+   "text": "Je to tak – a nikdo s tím nic nedělá.",
+   "scores": {
+    "false_dilemma": 0.08542761643638332,
+    "name_calling": 0.11205204502428964,
+    "fear_appeal": 0.08210713896651321,
+    "urgency": 0.07445690069630065
+   }
+  },
+  {
+   "text": "Mgr. Petr Svoboda, Ph.D., přednáší v posluchárně A1.",
+   "scores": {
+    "false_dilemma": 0.06368710560935653,
+    "name_calling": 0.14760303985989875,
+    "fear_appeal": 0.07710203865423572,
+    "urgency": 0.0785445585113923
+   }
+  },
+  {
+   "text": "Koupím byt 2+kk, Praha 6, do 7 mil.",
+   "scores": {
+    "false_dilemma": 0.12485026711414943,
+    "name_calling": 0.10337029634544218,
+    "fear_appeal": 0.09520992509224831,
+    "urgency": 0.11220154453532494
+   }
+  },
+  {
+   "text": "Zdroj: iROZHLAS, ČT24, Seznam Zprávy.",
+   "scores": {
+    "false_dilemma": 0.06494745558196315,
+    "name_calling": 0.12610907139765487,
+    "fear_appeal": 0.09037850300099694,
+    "urgency": 0.08390186075591141
+   }
+  },
+  {
+   "text": "Co na to říkáte vy? Napište do komentářů 👇",
+   "scores": {
+    "false_dilemma": 0.07523398378539391,
+    "name_calling": 0.11248946559558172,
+    "fear_appeal": 0.09044649329023462,
+    "urgency": 0.07698348876605449
+   }
+  },
+  {
+   "text": "Sněmovna hlasovala 104 ku 87.",
+   "scores": {
+    "false_dilemma": 0.07602472307641592,
+    "name_calling": 0.11759709714243842,
+    "fear_appeal": 0.07890880902718303,
+    "urgency": 0.0831063721149894
+   }
+  },
+  {
+   "text": "Stojí to 49,90 Kč/l, loni to bylo 38,50.",
+   "scores": {
+    "false_dilemma": 0.07336907745069474,
+    "name_calling": 0.12138702994586277,
+    "fear_appeal": 0.08172461402431641,
+    "urgency": 0.09002629234167661
+   }
+  },
+  {
+   "text": "USA, EU a NATO vydaly společné prohlášení.",
+   "scores": {
+    "false_dilemma": 0.07614632650013721,
+    "name_calling": 0.11456130020191939,
+    "fear_appeal": 0.08105909874867939,
+    "urgency": 0.07806192300161711
+   }
+  },
+  {
+   "text": "Ve čtvrtek 14. 11. 2026 v 9.00 hod.",
+   "scores": {
+    "false_dilemma": 0.072146403198329,
+    "name_calling": 0.12690704658350319,
+    "fear_appeal": 0.125167922639374,
+    "urgency": 0.21092679559539904
+   }
+  },
+  {
+   "text": "Either we close the borders or we say goodbye to our children's safety.",
+   "scores": {
+    "false_dilemma": 0.9246546130374521,
+    "name_calling": 0.23718082424518885,
+    "fear_appeal": 0.32178723166412515,
+    "urgency": 0.25804702750027225
+   }
+  },
+  {
+   "text": "The referendum question is answered yes or no.",
+   "scores": {
+    "false_dilemma": 0.8214964405855614,
+    "name_calling": 0.14748130585699948,
+    "fear_appeal": 0.11971112325092016,
+    "urgency": 0.1552556599826064
+   }
+  },
+  {
+   "text": "I refuse to choose between freedom and safety.",
+   "scores": {
+    "false_dilemma": 0.16030841882265,
+    "name_calling": 0.08949350631324024,
+    "fear_appeal": 0.10423598539992496,
+    "urgency": 0.07282690138488705
+   }
+  },
+  {
+   "text": "Those Brussels bureaucrats are dictating what we may eat again.",
+   "scores": {
+    "false_dilemma": 0.06083010523363039,
+    "name_calling": 0.7019101661186875,
+    "fear_appeal": 0.1047680996766378,
+    "urgency": 0.06414593256425555
+   }
+  },
+  {
+   "text": "The court convicted him of embezzlement.",
+   "scores": {
+    "false_dilemma": 0.071912110349754,
+    "name_calling": 0.13270642432512159,
+    "fear_appeal": 0.07828619072092388,
+    "urgency": 0.08823561745425275
+   }
+  },
+  {
+   "text": "That proposal is utter nonsense.",
+   "scores": {
+    "false_dilemma": 0.10864676446110581,
+    "name_calling": 0.14537281438131502,
+    "fear_appeal": 0.05833045803702182,
+    "urgency": 0.059835035853592386
+   }
+  },
+  {
+   "text": "If this passes, there won't be a single working factory left within a year.",
+   "scores": {
+    "false_dilemma": 0.15017965426390745,
+    "name_calling": 0.06282226950713582,
+    "fear_appeal": 0.47440703313248067,
+    "urgency": 0.2236509264441965
+   }
+  },
+  {
+   "text": "The wholesale electricity price rose from 747 to 984 EUR per MWh.",
+   "scores": {
+    "false_dilemma": 0.07458868046514372,
+    "name_calling": 0.11319019130118832,
+    "fear_appeal": 0.09051203424415603,
+    "urgency": 0.08472529850725326
+   }
+  },
+  {
+   "text": "Let's save the country!",
+   "scores": {
+    "false_dilemma": 0.1050348919947038,
+    "name_calling": 0.1238409477444164,
+    "fear_appeal": 0.2336267375993596,
+    "urgency": 0.10284976926963524
+   }
+  },
+  {
+   "text": "Last chance to stop this, after that nobody will help us.",
+   "scores": {
+    "false_dilemma": 0.1943403522100581,
+    "name_calling": 0.1260959126451128,
+    "fear_appeal": 0.7868802252637795,
+    "urgency": 0.5396297196923167
+   }
+  },
+  {
+   "text": "You can sign the petition until Sunday, then it gets submitted.",
+   "scores": {
+    "false_dilemma": 0.16413765640336636,
+    "name_calling": 0.14311440569909287,
+    "fear_appeal": 0.22106977113089402,
+    "urgency": 0.5862917269931327
+   }
+  },
+  {
+   "text": "Good morning, hope everyone has a great day.",
+   "scores": {
+    "false_dilemma": 0.0798545499803897,
+    "name_calling": 0.18592154612811387,
+    "fear_appeal": 0.17958843205755345,
+    "urgency": 0.20270453543644376
+   }
+  },
+  {
+   "text": "Read this: https://example.com/article?id=42&utm=x",
+   "scores": {
+    "false_dilemma": 0.07987424295025349,
+    "name_calling": 0.11066436721510985,
+    "fear_appeal": 0.08689467921819588,
+    "urgency": 0.06826268390609382
+   }
+  },
+  {
+   "text": "The government approved a budget with a $286bn deficit.",
+   "scores": {
+    "false_dilemma": 0.0761163783184908,
+    "name_calling": 0.12229712090860516,
+    "fear_appeal": 0.0782487637794148,
+    "urgency": 0.08126877063307544
+   }
+  },
+  {
+   "text": "Thanks 🙏 and fingers crossed 😀👍",
+   "scores": {
+    "false_dilemma": 0.08654589463112689,
+    "name_calling": 0.1108499575170626,
+    "fear_appeal": 0.08769189199002238,
+    "urgency": 0.08162329449177894
+   }
+  },
+  {
+   "text": "The I-95 is closed again near Baltimore.",
+   "scores": {
+    "false_dilemma": 0.07133792156137912,
+    "name_calling": 0.11387507701807738,
+    "fear_appeal": 0.10785388279683722,
+    "urgency": 0.11382255598621575
+   }
+  },
+  {
+   "text": "That's how it is – and nobody does anything about it.",
+   "scores": {
+    "false_dilemma": 0.085702101561784,
+    "name_calling": 0.11693628746936063,
+    "fear_appeal": 0.07582243486930482,
+    "urgency": 0.08132900245966503
+   }
+  },
+  {
+   "text": "Dr. Jane Doe, Ph.D., lectures in room A1.",
+   "scores": {
+    "false_dilemma": 0.062658213402101,
+    "name_calling": 0.17531212456357073,
+    "fear_appeal": 0.07059067371620932,
+    "urgency": 0.07859271626414649
+   }
+  },
+  {
+   "text": "Looking for a 2-bed flat, Zone 2, up to £700k.",
+   "scores": {
+    "false_dilemma": 0.10797325085163424,
+    "name_calling": 0.10892479497347521,
+    "fear_appeal": 0.08323369563763632,
+    "urgency": 0.08870778678935966
+   }
+  },
+  {
+   "text": "Source: BBC, Reuters, AP.",
+   "scores": {
+    "false_dilemma": 0.06414265893420489,
+    "name_calling": 0.12106599898314101,
+    "fear_appeal": 0.11397246402438892,
+    "urgency": 0.0860558626103424
+   }
+  },
+  {
+   "text": "What do you think? Let me know in the comments 👇",
+   "scores": {
+    "false_dilemma": 0.07439781652199047,
+    "name_calling": 0.11434343944376364,
+    "fear_appeal": 0.10856666639251994,
+    "urgency": 0.0707701816281086
+   }
+  },
+  {
+   "text": "The House voted 104 to 87.",
+   "scores": {
+    "false_dilemma": 0.07789611515959655,
+    "name_calling": 0.11701911112095524,
+    "fear_appeal": 0.07976640357330278,
+    "urgency": 0.08414145000821552
+   }
+  },
+  {
+   "text": "It costs $4.99/gal, last year it was $3.85.",
+   "scores": {
+    "false_dilemma": 0.0763935939859527,
+    "name_calling": 0.12078013394935026,
+    "fear_appeal": 0.08171040676627465,
+    "urgency": 0.08501596101717786
+   }
+  },
+  {
+   "text": "The U.S., the EU and NATO issued a joint statement.",
+   "scores": {
+    "false_dilemma": 0.07528198059109246,
+    "name_calling": 0.11650444573718666,
+    "fear_appeal": 0.08020774253807912,
+    "urgency": 0.07634420860659526
+   }
+  },
+  {
+   "text": "On Thursday, Nov. 14, 2026 at 9:00 a.m.",
+   "scores": {
+    "false_dilemma": 0.06879236241997891,
+    "name_calling": 0.11612657548133254,
+    "fear_appeal": 0.1169240297154849,
+    "urgency": 0.15757169886836345
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+[project]
+name = "caveat-training"
+version = "1.0.0"
+description = "Trains the sentence classifier of Caveat, see README.md in this directory."
+requires-python = "==3.12.*"
+# Exact versions of everything are in uv.lock; `uv sync` installs them.
+dependencies = [
+    "huggingface-hub",
+    "numpy",
+    "onnx",
+    # The same version as in Caveat.Core.csproj, so that scores computed here hold in the app. From 1.29 on it also
+    # sends telemetry on some platforms.
+    "onnxruntime==1.28.0",
+    "pyarrow",
+    "pyyaml",
+    "scikit-learn>=1.9.1",
+    "tokenizers",
+    "torch>=2.15.0",
+    "transformers>=5.23.0",
+]
+
+[tool.uv]
+package = false

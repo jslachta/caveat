@@ -1,0 +1,17 @@
+{
+  // Synthetic sample in format 2: labels per sentence, "unsure" allowed.
+  "format": 2,
+  "language": "cs",
+  "stratum": "natural",
+  "kind": "post",
+  "annotation": { "round": 1, "date": "2026-11-28", "types_version": "0.2" },
+  "blind": true,
+  "unreadable": null,
+  "text": "Buď zakročíme hned, nebo je všechno ztraceno. Ti zrádci nám zničí zemi.\nKdo to nevidí, je slepý hlupák. Hlasování končí v pátek ve 14 hodin.",
+  "sentences": [
+    { "text": "Buď zakročíme hned, nebo je všechno ztraceno.", "labels": { "false_dilemma": "yes", "fear_appeal": "unsure" } },
+    { "text": "Ti zrádci nám zničí zemi.", "labels": { "name_calling": "yes", "fear_appeal": "yes" } },
+    { "text": "Kdo to nevidí, je slepý hlupák.", "labels": { "name_calling": "yes" } },
+    { "text": "Hlasování končí v pátek ve 14 hodin.", "labels": {} }
+  ]
+}

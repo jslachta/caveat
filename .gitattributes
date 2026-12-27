@@ -1,0 +1,13 @@
+# Development moves between Windows and Linux: keep LF in the repository and in the working tree.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.gguf binary
+
+*.onnx binary
+*.bpe.model binary

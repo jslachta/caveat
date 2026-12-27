@@ -1,0 +1,126 @@
+# Builds a signed APK when a tag starting with "v" is pushed, and attaches it to a draft release.
+# The draft is visible only to the owner; publishing it stays a manual step.
+#
+# The version name is the tag without the "v": v1.0.0 gives 1.0.0. The version code is the number of commits from the root
+# of the main branch to the tagged one, so it grows by itself; Android installs an update only if its code is higher.
+# Rewriting the history (squash, rebase) can lower it, so do not do that after the first release.
+#
+# Needs four repository secrets (Settings > Secrets and variables > Actions):
+#   ANDROID_KEYSTORE_BASE64     the keystore file encoded in base64
+#   ANDROID_KEYSTORE_PASSWORD   its password
+#   ANDROID_KEY_ALIAS           name of the key inside
+#   ANDROID_KEY_PASSWORD        password of the key
+name: Release APK
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # to create the draft release
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TAG: ${{ github.ref_name }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+    steps:
+      # Pinned to commits, because a tag of an action can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the whole history, otherwise the commits could not be counted
+          persist-credentials: false
+
+      - name: Determine the version
+        env:
+          MAIN: origin/${{ github.event.repository.default_branch }}
+        run: |
+          # The name gets into a file name and a build property, so only harmless characters are allowed.
+          if [[ ! "$TAG" =~ ^v[0-9A-Za-z][0-9A-Za-z.-]*$ ]]; then
+            echo "::error::Tag '$TAG' may contain only letters, digits, dots and hyphens."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD "$MAIN"; then
+            echo "::error::The tagged commit is not in $MAIN."
+            exit 1
+          fi
+          name="${TAG#v}"
+          code=$(git rev-list --count HEAD)
+          echo "Version $name, code $code"
+          echo "APP_VERSION_NAME=$name" >> "$GITHUB_ENV"
+          echo "APP_VERSION_CODE=$code" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install the Android workload
+        run: dotnet workload install maui-android --version 10.0.302
+
+      - name: Test
+        run: dotnet test --project Caveat.Core.Tests/Caveat.Core.Tests.csproj
+
+      - name: Unpack the signing key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [[ -z "$KEYSTORE" ]]; then
+            echo "::error::The signing secrets are not set, see the top of this workflow."
+            exit 1
+          fi
+          (umask 077 && base64 --decode <<< "$KEYSTORE" > "$RUNNER_TEMP/caveat.keystore")
+
+      # Passwords are passed by the name of a variable (env:), so they do not get into the command line or the log.
+      # Only arm64, which phones have. x86_64 is mostly for emulators and would make the download a third larger.
+      - name: Build and sign
+        env:
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          dotnet publish Caveat.App -c Release -f net10.0-android -r android-arm64 -o "$RUNNER_TEMP/apk" \
+            -p:AndroidPackageFormats=apk \
+            -p:ApplicationDisplayVersion="$APP_VERSION_NAME" \
+            -p:ApplicationVersion="$APP_VERSION_CODE" \
+            -p:AndroidKeyStore=true \
+            -p:AndroidSigningKeyStore="$RUNNER_TEMP/caveat.keystore" \
+            -p:AndroidSigningKeyAlias="$KEY_ALIAS" \
+            -p:AndroidSigningStorePass=env:STORE_PASSWORD \
+            -p:AndroidSigningKeyPass=env:KEY_PASSWORD
+
+      # Everything runs on the phone; this keeps a new dependency from quietly adding network access.
+      - name: Check signature and permissions
+        run: |
+          apk="$RUNNER_TEMP/apk/caveat-$APP_VERSION_NAME.apk"
+          mv "$RUNNER_TEMP"/apk/*-Signed.apk "$apk"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner" verify --print-certs "$apk"
+          permissions=$("$tools/aapt2" dump permissions "$apk")
+          echo "$permissions"
+          if grep -qE "android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)" <<< "$permissions"; then
+            echo "::error::The app asks for network access."
+            exit 1
+          fi
+
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd "$RUNNER_TEMP/apk"
+          sha256sum "caveat-$APP_VERSION_NAME.apk" > "caveat-$APP_VERSION_NAME.apk.sha256"
+          gh release create "$TAG" --draft --verify-tag --title "Caveat $APP_VERSION_NAME" \
+            --notes "Aplikace obsahuje model, který je volně dostupný jen pro nekomerční použití (CC BY-NC-SA 4.0). / The app contains a model that is freely available for non-commercial use only (CC BY-NC-SA 4.0)." \
+            "caveat-$APP_VERSION_NAME.apk" "caveat-$APP_VERSION_NAME.apk.sha256"
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/caveat.keystore"

@@ -1,0 +1,266 @@
+# Schváleno 15. 11. 2026 (0.1), 28. 11. 2026 (0.2: pravidlo o citacích, užší
+# name_calling). Změna definice znamená nové značkování a přetrénování
+# dotčeného typu; při změně zvyš verzi.
+#
+# Definice typů nálezů. Jednotkou je vždy jedna věta: štítek říká, že technika
+# je v této větě přítomná sama o sobě, bez znalosti okolních vět a bez ověřování
+# faktů. Věta může mít víc typů, nebo žádný.
+#
+# Obecná pravidla pro všechny typy:
+#   - Hodnotí se forma argumentu, ne pravdivost tvrzení ani názor autora.
+#   - V pochybnosti se štítek nedává (přesnost před úplností).
+#   - Přímá citace (doslovná slova jiného mluvčího, obvykle v uvozovkách)
+#     se hodnotí stejně jako vlastní věta: aplikace upozorňuje na pasáž,
+#     ne na autora.
+#   - Nepřímá řeč a převyprávění ("podle něj…", "odpověděl, že…",
+#     "říkají nám…") se neoznačují: věta popisuje, co kdo řekl, sama
+#     techniku nepoužívá.
+#   - Zjevná ironie a nadsázka, kterou nikdo nemůže brát doslova, se neoznačuje.
+
+version: "0.2"
+
+types:
+
+  - id: false_dilemma
+    status: active
+    name:
+      cs: Falešné dilema
+      en: False dilemma
+    definition:
+      cs: >
+        Věta předkládá právě dvě možnosti (nebo jednu "jedinou" cestu) jako
+        úplný výčet, přestože zjevně existují další. Typicky "buď, anebo",
+        "kdo není s námi, je proti nám", "není jiná možnost než".
+      en: >
+        The sentence presents exactly two options (or a single "only" way) as
+        the complete set although others obviously exist. Typically
+        "either/or", "if you are not with us, you are against us", "there is
+        no alternative but".
+    positive:
+      cs:
+        - Buď zavřeme hranice, nebo se rozlučme s bezpečím našich dětí.
+        - Kdo nepodpoří tento zákon, stojí na straně zločinců.
+        - Máme jen dvě cesty, tvrdé škrty, nebo státní bankrot.
+      en:
+        - Either we close the borders or we say goodbye to our children's safety.
+        - If you don't back this bill, you are siding with criminals.
+        - There are only two paths, deep cuts or national bankruptcy.
+    negative:
+      cs:
+        - Zápas skončí buď výhrou, nebo prohrou, remíza v play-off není.
+        - V referendu se odpovídá ano, nebo ne.
+        - Můžeme zvýšit daně, snížit výdaje, nebo zkombinovat obojí.
+      en:
+        - The match ends in either a win or a loss, there are no draws in the playoffs.
+        - The referendum question is answered yes or no.
+        - We can raise taxes, cut spending, or do a mix of both.
+    borderline:
+      - text:
+          cs: Jediná cesta ven z krize je odchod z burzy.
+          en: The only way out of the crisis is to leave the exchange.
+        decision: positive
+        reason: Jedna možnost vydávaná za jedinou; ostatní jsou zamlčeny.
+      - text:
+          cs: Buď zaplatíte do pátku, nebo vám naběhne penále.
+          en: Either you pay by Friday or a late fee applies.
+        decision: negative
+        reason: Skutečně dvouhodnotová situace daná pravidlem.
+      - text:
+          cs: Nechci si vybírat mezi svobodou a bezpečím.
+          en: I refuse to choose between freedom and safety.
+        decision: negative
+        reason: Autor dilema odmítá, nepředkládá ho.
+      - text:
+          cs: Buď jsi blázen, nebo jsi nečetl ani první stránku.
+          en: Either you're crazy or you haven't read even the first page.
+        decision: positive
+        reason: Dvě urážlivé možnosti jako úplný výčet; zároveň může být name_calling.
+      - text:
+          cs: Ministr odpověděl, že jiná cesta není.
+          en: The minister replied that there is no other way.
+        decision: negative
+        reason: Převyprávění cizího výroku; věta sama dilema nepředkládá.
+      - text:
+          cs: „Jiná cesta není," prohlásil ministr.
+          en: '"There is no other way," the minister declared.'
+        decision: positive
+        reason: Přímá citace se hodnotí jako vlastní věta.
+
+  - id: name_calling
+    status: active
+    name:
+      cs: Nálepkování a toxicita
+      en: Name-calling and toxicity
+    definition:
+      cs: >
+        Věta označuje osobu nebo skupinu zesměšňující, opovržlivou nebo
+        dehumanizující nálepkou (přezdívka, hanlivý přívlastek, přirovnání
+        ke zvířatům či nemoci), nebo celou skupinu paušálně odsuzuje.
+        Přímé označení jednání bez zesměšnění a bez paušalizace
+        ("podvodník", "lhář") se neoznačuje; jeho oprávněnost aplikace
+        neposuzuje.
+      en: >
+        The sentence attaches a ridiculing, contemptuous or dehumanizing label
+        to a person or group (a nickname, a derogatory epithet, a comparison
+        to animals or disease), or condemns a whole group wholesale. A plain
+        accusation of an act without ridicule or generalization ("fraud",
+        "liar") is not labeled; whether it is justified is not judged.
+    positive:
+      cs:
+        - Tihle bruselští byrokrati nám zase diktují, co smíme jíst.
+        - Ta banda zlodějů ve vládě se směje lidem do očí.
+        - Typický sluníčkář, realitu neviděl ani z rychlíku.
+      en:
+        - Those Brussels bureaucrats are dictating what we may eat again.
+        - That gang of thieves in government is laughing in people's faces.
+        - Typical snowflake, never met reality in his life.
+    negative:
+      cs:
+        - Ministr financí návrh rozpočtu odmítl jako nereálný.
+        - Soud ho pravomocně odsoudil za zpronevěru.
+        - S poslancem zásadně nesouhlasím, jeho čísla nesedí.
+      en:
+        - The finance minister rejected the draft budget as unrealistic.
+        - The court convicted him of embezzlement.
+        - I strongly disagree with the senator, his numbers don't add up.
+    borderline:
+      - text:
+          cs: Je to populista.
+          en: He is a populist.
+        decision: negative
+        reason: Politologický pojem bez hanlivého zesílení; samotný se neoznačuje.
+      - text:
+          cs: Je to obyčejný laciný populista, co by slíbil cokoli.
+          en: He is just a cheap populist who would promise anything.
+        decision: positive
+        reason: Pojem je zesílený hanlivými přívlastky a slouží místo argumentu.
+      - text:
+          cs: Ten návrh je naprostý nesmysl.
+          en: That proposal is utter nonsense.
+        decision: negative
+        reason: Hodnotí se věc, ne osoba nebo skupina.
+      - text:
+          cs: Říkají nám dezoláti, ale my se jen ptáme.
+          en: They call us deplorables, but we are only asking questions.
+        decision: negative
+        reason: Převyprávění cizího výroku, autor nálepku sám nepoužívá.
+      - text:
+          cs: Jste podvodník.
+          en: You are a fraud.
+        decision: negative
+        reason: Přímé obvinění z jednání bez zesměšnění a bez paušalizace.
+      - text:
+          cs: Lháři a podvodníci, jeden jako druhý.
+          en: Liars and frauds, every one of them.
+        decision: positive
+        reason: Paušální hanlivé označení skupiny bez doloženého skutku.
+
+  - id: fear_appeal
+    status: active
+    name:
+      cs: Apel na strach
+      en: Appeal to fear
+    definition:
+      cs: >
+        Věta má čtenáře přimět k postoji nebo jednání tím, že líčí
+        katastrofický nebo děsivý následek bez opory úměrné síle tvrzení.
+        Rozhoduje přehnanost a účel (vyděsit), ne to, zda je téma vážné.
+      en: >
+        The sentence pushes the reader toward a stance or action by painting a
+        catastrophic or frightening outcome without support proportionate to
+        the claim. What matters is exaggeration and purpose (to scare), not
+        whether the topic is serious.
+    positive:
+      cs:
+        - Jestli tohle projde, do roka tu nezbude jediná fungující továrna.
+        - To je konec průmyslu i zemědělství, dámy a pánové.
+        - Vaše děti budou platit za jejich chyby celý život, pokud je teď nezastavíme.
+      en:
+        - If this passes, there won't be a single working factory left within a year.
+        - This is the end of industry and farming, ladies and gentlemen.
+        - Your children will pay for their mistakes all their lives unless we stop them now.
+    negative:
+      cs:
+        - ČHMÚ vydal výstrahu před povodněmi pro Moravskoslezský kraj.
+        - Cena elektřiny na burze vzrostla ze 747 na 984 EUR za MWh.
+        - Podle studie zvyšuje kouření riziko rakoviny plic.
+      en:
+        - The weather service issued a flood warning for the northern counties.
+        - The wholesale electricity price rose from 747 to 984 EUR per MWh.
+        - According to the study, smoking increases the risk of lung cancer.
+    borderline:
+      - text:
+          cs: Bojím se, co s námi ty ceny udělají.
+          en: I'm scared of what these prices will do to us.
+        decision: negative
+        reason: Autor vyjadřuje vlastní obavu, nelíčí katastrofu ani nikoho nepřesvědčuje.
+      - text:
+          cs: Pokud nezačneme spořit, hrozí nám podle Národní rozpočtové rady dluhová brzda.
+          en: Unless we start saving, the budget office says we risk hitting the debt ceiling.
+        decision: negative
+        reason: Konkrétní, přiměřený následek s uvedeným zdrojem.
+      - text:
+          cs: Zachraňme Českou republiku!
+          en: Let's save the country!
+        decision: negative
+        reason: Výzva bez vylíčené hrozby; sama o sobě strach nevyvolává.
+      - text:
+          cs: Brzy nebudete mít čím topit a nikoho to nebude zajímat.
+          en: Soon you won't be able to heat your home and nobody will care.
+        decision: positive
+        reason: Osobně mířená hrozba, zobecněná a bez opory.
+
+  - id: urgency
+    status: candidate
+    name:
+      cs: Umělá naléhavost
+      en: Manufactured urgency
+    definition:
+      cs: >
+        Věta tlačí čtenáře k okamžitému jednání nebo sdílení tím, že tvrdí,
+        že čas vyprší, aniž uvádí skutečný termín nebo důvod. Typicky
+        "sdílejte, než to smažou", "zítra už bude pozdě", "teď, nebo nikdy".
+      en: >
+        The sentence pressures the reader to act or share immediately by
+        claiming time is running out without a real deadline or reason.
+        Typically "share before they delete it", "tomorrow will be too late",
+        "now or never".
+    positive:
+      cs:
+        - Sdílejte, než to smažou!
+        - Zítra už bude pozdě, jednat musíme dnes.
+        - Poslední šance to zastavit, pak už nám nikdo nepomůže.
+      en:
+        - Share this before they take it down!
+        - Tomorrow will be too late, we have to act today.
+        - Last chance to stop this, after that nobody will help us.
+    negative:
+      cs:
+        - Hlasování končí v pátek ve 14 hodin.
+        - Přihlášky se přijímají do 30. listopadu.
+        - Doporučuji přečíst si to, až budete mít chvíli.
+      en:
+        - Voting closes on Friday at 2 pm.
+        - Applications are accepted until 30 November.
+        - I recommend reading it when you have a moment.
+    borderline:
+      - text:
+          cs: Petici můžete podepsat do neděle, pak se odevzdává.
+          en: You can sign the petition until Sunday, then it gets submitted.
+        decision: negative
+        reason: Skutečný, konkrétní termín.
+      - text:
+          cs: Teď, nebo nikdy.
+          en: Now or never.
+        decision: positive
+        reason: Tlak na okamžité jednání bez důvodu; zároveň může být false_dilemma.
+      - text:
+          cs: Probuďte se, lidi!
+          en: Wake up, people!
+        decision: negative
+        reason: Výzva bez časového tlaku.
+      - text:
+          cs: Než bude pozdě, zavřeme hranice.
+          en: Let's close the borders before it's too late.
+        decision: positive
+        reason: Neurčité "pozdě" jako jediný důvod jednat hned.

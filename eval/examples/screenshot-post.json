@@ -1,0 +1,10 @@
+{
+  // Synthetic screenshot: there is no PNG, only the OCR output in screenshot-post.tsv (one misread letter).
+  "image": "screenshot-post.png",
+  "language": "cs",
+  "text": "Buď zakročíme hned, nebo je všechno ztraceno.",
+  "unreadable": null,
+  "findings": [
+    { "type": "false-dilemma", "quote": "Buď zakročíme hned, nebo je všechno ztraceno" }
+  ]
+}

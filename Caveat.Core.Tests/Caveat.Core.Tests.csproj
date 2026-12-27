@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- xUnit v3 runs on Microsoft.Testing.Platform (enabled for `dotnet test` in global.json). -->
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Caveat.Core\Caveat.Core.csproj" />
+    <!-- Only for the tests in Llm/: the LLM classifier stays in Caveat.Eval for comparison. -->
+    <ProjectReference Include="..\Caveat.Eval\Caveat.Eval.csproj" />
+  </ItemGroup>
+
+</Project>

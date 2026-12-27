@@ -1,0 +1,53 @@
+# Tests of the .NET library and a run of the whole training path on a fraction of the sentences (--smoke).
+# The smoke run checks only that the scripts work; the model it makes is useless.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Pinned to commits, because a tag of an action can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - run: dotnet test --project Caveat.Core.Tests/Caveat.Core.Tests.csproj
+      - run: dotnet run --project Caveat.Eval -- eval/examples --classifier encoder
+
+  training:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: training
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - run: pipx install uv==0.13.8
+      - run: uv sync --locked # the versions in uv.lock, nothing newer
+      - run: uv run --locked python 1_prepare.py --smoke
+      - run: uv run --locked python 2_evaluate.py --smoke
+      - run: uv run --locked python 5_compare.py --smoke
+      - run: uv run --locked python 3_train.py --smoke
+      - run: uv run --locked python 4_export.py --smoke
+      - run: dotnet run --project ../Caveat.Eval -- ../eval/examples --classifier encoder --encoder work/smoke/model

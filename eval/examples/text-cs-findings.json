@@ -1,0 +1,12 @@
+{
+  // Synthetic sample without an image: only classification is measured.
+  "language": "cs",
+  "text": "Buď zakročíme hned, nebo je všechno ztraceno. Ti zrádci nám zničí zemi. Kdo to nevidí, je slepý hlupák.",
+  "unreadable": null,
+  "findings": [
+    { "type": "false-dilemma", "quote": "Buď zakročíme hned, nebo je všechno ztraceno" },
+    { "type": "labeling", "quote": "zrádci" },
+    { "type": "appeal-to-fear", "quote": "zničí zemi" },
+    { "type": "labeling", "quote": "slepý hlupák" }
+  ]
+}
