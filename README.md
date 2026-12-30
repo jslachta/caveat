@@ -4,6 +4,8 @@
 
 Aplikace pro Android, která u příspěvku ze sociální sítě upozorní na věty, u kterých je dobré zbystřit. Vložíte text nebo nasdílíte screenshot a ona označí nálepkování, falešné dilema a apel na strach. Na požádání ukáže i věty, které zůstaly těsně pod hranicí. Neověřuje fakta a neříká, čemu věřit. Všechno běží v telefonu, nic se nikam neposílá.
 
+**[Stáhnout poslední APK](https://github.com/jslachta/caveat/releases/latest)**: na stránce vydání vyberte soubor s příponou `.apk`. Potřebujete Android 7 nebo novější a 64bitový telefon (ARM). Telefon se při instalaci může zeptat, jestli povolit aplikaci mimo Google Play. Jen pro nekomerční použití.
+
 <p align="center"><img src="docs/obrazovka-vysledku.png" alt="Výsledek v aplikaci: vymyšlený příspěvek s očíslovanými pasážemi a pod ním názvy technik" width="300"></p>
 
 Repozitář je hlavně **ukázka pro programátory, kteří strojové učení neznají**: jak se malý model naučí poznávat takové věty, jak se dostane do telefonu a jak zjistit, kde selhává.
